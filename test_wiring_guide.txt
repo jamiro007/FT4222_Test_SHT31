@@ -1,0 +1,75 @@
+=== SHT31 WIRING DIAGNOSTIC ===
+
+Date: 2026-02-25
+Test Results: Sensor responds but returns all-zero data
+
+---
+
+## ISSUE: ALL-ZERO DATA RECEIVED
+When the sensor responds with 00 00 00 00 00 00 to all commands, this indicates
+a wiring or power problem.
+
+---
+
+## REQUIRED WIRING (FT4222 -> SHT31)
+Verify each connection:
+
+FT4222 PINOUT (bottom view):
+┌─────────┐
+│1 2 3 4 5│
+│6 7 8 9 10│
+└─────────┘
+
+  FT4222 | SHT31 | Color | Description
+  --------|-------|-------|-------------
+     5    | GND   | Black | Ground
+     4    | VDD   | Red   | +3.3V (3.3V - 5V)
+     3    | SDA   | Green | Data
+     2    | SCL   | Yellow| Clock
+
+IMPORTANT:
+- Use 3.3V for VDD (5V may work but 3.3V is safer)
+- GND must be connected
+- SDA and SCL wires must NOT be swapped
+- Add 4.7kΩ pull-up resistors between SDA/SCL and VDD
+
+---
+
+## PULL-UP RESISTOR CHECK
+If your FT4222 module doesn't have built-in pull-ups, add:
+- 4.7kΩ resistor between SDA and VDD
+- 4.7kΩ resistor between SCL and VDD
+
+---
+
+## TEST WITH MULTIMETER
+1. Check VDD is 3.3V ±0.3V at sensor pins
+2. Check GND continuity
+3. Check resistance between SDA/SCL and VDD (should be ~4.7kΩ)
+4. Check SDA/SCL lines are not shorted to GND or VDD
+
+---
+
+## POWER SUPPLY REQUIREMENTS
+- SHT31 requires stable 2.4V - 5.5V
+- Current: < 15mA (0.2mA in sleep mode)
+- Use a good quality power supply
+
+---
+
+## FURTHER TESTING
+If you've checked all wiring:
+1. Try a different FT4222 board
+2. Try a different SHT31 sensor
+3. Check if SHT31 is in reset (some modules have reset pins)
+
+---
+
+## PYTHON CODE VERIFIED
+✅ ft4222_i2c.py - API v0.3.x compatible
+✅ sht31.py - Correct CRC calculation
+✅ main.py - Cleanup fixed
+✅ test_timing_sht31.py - Timing variations
+✅ test_raw_sht31.py - Raw data capture
+
+All code should work correctly with a properly wired sensor.

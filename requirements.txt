@@ -1,0 +1,3 @@
+pyft4222
+smbus2
+pyserial
