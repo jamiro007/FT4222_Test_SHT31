@@ -1,4 +1,4 @@
-# SHT31 Temperature and Humidity Sensor Reader
+# SHT31 Temperature and Humidity Sensor Reader but not working :-(( 
 
 A Python project to read data from the SHT31 temperature and humidity sensor using the FT4222 USB-to-I2C adapter.
 
